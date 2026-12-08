@@ -1,0 +1,837 @@
+(function () {
+  'use strict';
+
+  var WHATSAPP_NUMBER = '919610666669';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Safe storage helpers (works even under strict file:// policies) ---------- */
+  function readStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+  function writeStorage(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  /* ---------- Bilingual Dictionary (Hindi & English) ---------- */
+  var TRANSLATIONS = {
+    hi: {
+      // Meta & Chrome
+      'skip.link': 'मुख्य सामग्री पर जाएँ',
+      'brand.kicker': 'जय श्री राम',
+      'brand.title': 'चिंताहरण काले हनुमान मंदिर',
+      'nav.home': 'होम',
+      'nav.about': 'हमारे बारे में',
+      'nav.services': 'सेवाएं',
+      'nav.contact': 'संपर्क करें',
+      'nav.book': 'दर्शन बुक करें',
+      'aria.theme': 'डार्क या लाइट मोड बदलें',
+      'aria.menu': 'मेनू खोलें',
+      'aria.top': 'ऊपर जाएँ',
+      'aria.map': 'Google Maps पर मंदिर देखें',
+      'aria.call': 'मंदिर को कॉल करें',
+      'aria.wa': 'व्हाट्सएप पर संदेश भेजें',
+      'aria.close': 'बंद करें',
+
+      // Page Titles
+      'title.home': 'श्री चिंताहरण काले हनुमान जी मंदिर | मानसरोवर, जयपुर — आधिकारिक वेबसाइट',
+      'title.about': 'हमारे बारे में एवं मंदिर इतिहास | श्री चिंताहरण काले हनुमान जी मंदिर, जयपुर',
+      'title.contact': 'संपर्क एवं ऑनलाइन बुकिंग | श्री चिंताहरण काले हनुमान जी मंदिर, जयपुर',
+
+      // Home Hero
+      'hero.kicker': 'जय श्री राम',
+      'hero.title': 'श्री चिंताहरण काले<br class="sm-br"> हनुमान जी मंदिर',
+      'hero.desc': 'चमत्कारी श्री चिंताहरण काले हनुमान जी मंदिर, मानसरोवर (जयपुर) में आप सभी भक्तों का हार्दिक स्वागत है। यहाँ श्रद्धा, भक्ति और सेवा के भाव से हर भक्त की चिंता का निवारण होता है।',
+      'hero.cta.address': 'मंदिर का पता',
+      'hero.cta.booking': 'ऑनलाइन बुकिंग',
+      'hero.cta.about': 'मंदिर का इतिहास जानें',
+      'hero.badge.token': 'निःशुल्क टोकन',
+      'hero.badge.video': 'ऑनलाइन वीडियो कॉल दर्शन',
+      'hero.badge.days': 'मंगल • गुरु • शनि विशेष समाधान',
+      'hero.imgAlt': 'श्री चिंताहरण काले हनुमान जी — मानसरोवर, जयपुर',
+      'hero.darshanCaption': 'श्री चिंताहरण काले हनुमान जी — पावन दर्शन',
+
+      // Home Overview
+      'home.intro.eyebrow': 'पावन मंदिर परिचय',
+      'home.intro.title': '300 वर्षों की पावन परंपरा, आस्था और समाधान का धाम',
+      'home.intro.p1': 'चमत्कारी <strong>श्री चिंताहरण काले हनुमान जी मंदिर</strong> में भगवान हनुमान जी का अत्यंत प्राचीन विग्रह विराजमान है, जो पवित्र <strong>शालिग्राम शिला</strong> पर अंकित है। लगभग 300 वर्ष पूर्व हमारे पूर्वज हरियाणा के नारनौल क्षेत्र से राजस्थान के कालाडेरा आए और जयपुर स्थापना के समय त्रिपोलिया बाजार स्थित "हनुमान जी का रास्ता" में इस दिव्य विग्रह की स्थापना हुई।',
+      'home.intro.p2': 'सन् 2005 के आसपास प्रभु की असीम कृपा से मानसरोवर, जयपुर में यह पावन धाम स्थापित हुआ। बाद में गया क्षेत्र से लाए गए दुर्लभ <strong>कसौटी पत्थर</strong> से एक विशाल विग्रह का निर्माण हुआ, जिसकी प्राण-प्रतिष्ठा त्रिवेणी धाम के पूज्य आचार्य ब्रह्मपीठाधीश्वर <strong>श्री खोजी जी महाराज</strong> द्वारा संपन्न हुई।',
+      'home.intro.p3': 'यहाँ कई वर्षों से ब्राह्मणों द्वारा <strong>श्री रामचरितमानस का अखंड पाठ</strong> निरंतर चल रहा है। धर्म, अर्थ, काम और मोक्ष — चारों पुरुषार्थों की प्राप्ति एवं कष्टों के निवारण हेतु भक्त यहाँ श्रद्धापूर्वक आते हैं।',
+      'home.intro.btn1': 'पूरा इतिहास पढ़ें',
+      'home.intro.btn2': 'सेवाएं एवं समय देखें',
+      'home.hl1.kicker': '300+ वर्ष पुरानी विरासत',
+      'home.hl1.title': 'शालिग्राम शिला विग्रह',
+      'home.hl1.desc': 'नारनौल से कालाडेरा व त्रिपोलिया बाजार (जयपुर) होते हुए अनवरत पूजित प्राचीन दिव्य विग्रह।',
+      'home.hl2.kicker': 'गया से पावन शिला',
+      'home.hl2.title': 'पवित्र कसौटी पत्थर',
+      'home.hl2.desc': 'मंगलवार व शनिवार को सीताराम संकीर्तन एवं हनुमान चालीसा पाठ के मध्य शिल्पित भव्य बड़ा विग्रह।',
+      'home.hl3.kicker': 'त्रिवेणी धाम कृपा',
+      'home.hl3.title': 'पूज्य खोजी जी महाराज',
+      'home.hl3.desc': 'आचार्य ब्रह्मपीठाधीश्वर सद्गुरुदेव श्री खोजी जी महाराज द्वारा विधिवत प्राण-प्रतिष्ठा संपन्न।',
+      'home.hl4.kicker': 'निरंतर साधना',
+      'home.hl4.title': 'अखंड रामचरितमानस',
+      'home.hl4.desc': 'ब्राह्मणों द्वारा कई वर्षों से निरंतर अखंड पाठ और धर्म, अर्थ, काम व मोक्ष का आशीर्वाद।',
+
+      // Maharaj Preview / Section
+      'maharaj.eyebrow': 'पूज्य गुरुदेव एवं सेवा',
+      'maharaj.title': 'महामंडलेश्वर मनोहर दास जी',
+      'maharaj.role': 'श्री चिंताहरण काले हनुमान जी मंदिर, मानसरोवर, जयपुर',
+      'maharaj.imgAlt': 'पूज्य महामंडलेश्वर मनोहर दास जी — मानसरोवर, जयपुर',
+      'maharaj.p1': 'महामंडलेश्वर मनोहर दास जी अपने पूर्वजों की तीन सौ वर्षों की भक्ति-परंपरा को आगे बढ़ाते हुए मानसरोवर स्थित श्री चिंताहरण काले हनुमान जी मंदिर में निरंतर सेवारत हैं। उनकी तपस्या, साधना और मार्गदर्शन से हजारों भक्तों के जीवन में सुख, शांति एवं समृद्धि का संचार हुआ है।',
+      'maharaj.p2': 'प्रत्येक मंगलवार, गुरुवार एवं शनिवार को महाराज जी स्वयं भक्तों की समस्याएं सुनकर हनुमान जी की कृपा से उचित समाधान प्रदान करते हैं। दूरस्थ भक्तों के लिए रविवार एवं बुधवार को ऑनलाइन वीडियो कॉल के माध्यम से भी मार्गदर्शन उपलब्ध है।',
+      'maharaj.quote': '“सात मंगलवार अथवा सात शनिवार को मंदिर आकर तेल के ग्यारह दीपक जलाने, माला-प्रसाद अर्पित करने और सात बार हनुमान चालीसा का पाठ सुनाने से हनुमान जी महाराज की विशेष कृपा प्राप्त होती है। यह आस्था और विश्वास का पावन सैलाब है।” — महामंडलेश्वर मनोहर दास, जयपुर, राजस्थान',
+      'maharaj.moreBtn': 'मंदिर एवं गुरुदेव के बारे में विस्तार से पढ़ें',
+
+      // 7-Tuesday/Saturday Tradition Highlight
+      'tradition.eyebrow': 'पावन मान्यता एवं उपासना विधि',
+      'tradition.title': 'सात मंगल या शनि का पावन संकल्प',
+      'tradition.desc': 'छोटे एवं बड़े दोनों विग्रहों की यह अटूट मान्यता है कि जो भक्त पूर्ण श्रद्धा से सात मंगलवार या सात शनिवार मंदिर आकर विधि-विधान से आराधना करते हैं, हनुमान जी महाराज उनके सभी संकट हर लेते हैं और आर्थिक व पारिवारिक बाधाएं दूर होती हैं।',
+      'tradition.s1.num': '7 दिवस',
+      'tradition.s1.lbl': 'लगातार मंगलवार या शनिवार दर्शन',
+      'tradition.s2.num': '11 दीपक',
+      'tradition.s2.lbl': 'प्रभु के समक्ष तेल के दीपक प्रज्वलित करें',
+      'tradition.s3.num': 'माला व प्रसाद',
+      'tradition.s3.lbl': 'श्रद्धापूर्वक माला एवं प्रसाद अर्पित करें',
+      'tradition.s4.num': '7 पाठ',
+      'tradition.s4.lbl': 'मंदिर में बैठकर हनुमान चालीसा सुनाएं',
+
+      // Services & Timings
+      'services.eyebrow': 'दर्शन एवं समाधान',
+      'services.title': 'विशेष झाड़े एवं समाधान',
+      'services.subtitle': 'प्रत्येक सप्ताह इन तीन दिवसों पर महाराज जी द्वारा भक्तों की समस्याओं का समाधान किया जाता है',
+      'services.tue.title': 'मंगलवार',
+      'services.tue.desc': 'हनुमान जी का विशेष दिवस',
+      'services.thu.title': 'गुरुवार',
+      'services.thu.desc': 'विशेष झाड़े एवं समाधान',
+      'services.sat.title': 'शनिवार',
+      'services.sat.desc': 'शनि एवं हनुमान कृपा दिवस',
+      'services.morning.lbl': 'प्रातःकालीन समय',
+      'services.morning.val': 'सुबह 7:00 बजे से 10:00 बजे तक',
+      'services.evening.lbl': 'सांयकालीन समय',
+      'services.evening.val': 'शाम 6:00 बजे से 10:00 बजे तक',
+      'services.token': 'भक्त मंदिर में <strong>नारियल</strong> लाकर <strong class="text-accent">निःशुल्क टोकन</strong> प्राप्त करें तथा महाराज जी से समाधान प्राप्त करें।',
+
+      // Online Video Call
+      'vc.eyebrow': 'ऑनलाइन वीडियो कॉल दर्शन',
+      'vc.title': 'यदि भक्त मंदिर नहीं आ सकते हैं तो...',
+      'vc.desc': 'जो भक्त किसी कारणवश मंदिर आने में असमर्थ हैं, उनके लिए रविवार एवं बुधवार को वीडियो कॉल के माध्यम से महाराज जी से समाधान उपलब्ध है। इसके लिए एडवांस बुकिंग अनिवार्य है।',
+      'vc.days': 'रविवार एवं बुधवार',
+      'vc.time': 'सुबह 9:00 बजे से 11:00 बजे तक',
+      'vc.feeLabel': 'बुकिंग शुल्क',
+      'vc.feeSub': 'एडवांस बुकिंग अनिवार्य',
+      'vc.cta': 'अभी बुक करें',
+
+      // Gallery & Video
+      'gallery.eyebrow': 'गैलरी',
+      'gallery.title': 'मंदिर की झलकियाँ',
+      'gallery.subtitle': 'तस्वीर पर क्लिक कर बड़ा आकार देखें',
+      'gallery.note': 'अन्य मंदिर तस्वीरें शीघ्र यहाँ जोड़ी जाएँगी',
+      'gallery.lightboxNote': 'वास्तविक फोटो जल्द जोड़ी जाएगी',
+      'video.eyebrow': 'वीडियो',
+      'video.title': 'मंदिर के वीडियो देखें',
+      'video.subtitle': 'आरती, उत्सव एवं भक्तों के अनुभव — हमारे यूट्यूब चैनल पर देखें',
+      'video.placeholder': 'वीडियो शीघ्र जोड़ा जाएगा — तब तक हमारे यूट्यूब चैनल पर जाएँ',
+      'video.cta': 'यूट्यूब चैनल देखें',
+
+      // Home CTA Strip
+      'homeCta.eyebrow': 'भक्त सहायता एवं बुकिंग',
+      'homeCta.title': 'दर्शन, समाधान या जानकारी के लिए संपर्क करें',
+      'homeCta.desc': 'मंदिर का पूरा पता, Google Maps लोकेशन, ऑनलाइन बुकिंग फॉर्म अथवा सीधे व्हाट्सएप पर संपर्क करने के लिए नीचे दिए गए विकल्प चुनें।',
+      'homeCta.btnContact': 'संपर्क व बुकिंग पेज पर जाएँ',
+      'homeCta.btnWa': 'व्हाट्सएप पर संदेश भेजें',
+
+      // About Page Specific
+      'about.hero.kicker': 'पावन गाथा एवं परंपरा',
+      'about.hero.title': 'श्री चिंताहरण काले हनुमान जी मंदिर का इतिहास',
+      'about.hero.desc': 'नारनौल से कालाडेरा, त्रिपोलिया बाजार और फिर मानसरोवर (जयपुर) तक तीन सौ वर्षों की अटूट भक्ति, शालिग्राम शिला और गया के कसौटी पत्थर से बने दिव्य विग्रह की पावन कथा।',
+      'about.timeline.eyebrow': 'मंदिर की ऐतिहासिक यात्रा',
+      'about.timeline.title': 'नारनौल से मानसरोवर तक दिव्य विरासत',
+      'about.timeline.subtitle': 'महामंडलेश्वर मनोहर दास जी के श्रीमुख से वर्णित मंदिर एवं विग्रह स्थापना की प्रमाणिक परंपरा',
+
+      'about.s1.step': 'चरण 01 • लगभग 300 वर्ष पूर्व',
+      'about.s1.title': 'नारनौल (हरियाणा) एवं प्राचीन शालिग्राम शिला विग्रह',
+      'about.s1.p': 'हमारा परिवार परंपरागत रूप से वर्तमान हरियाणा राज्य के नारनौल क्षेत्र (राजस्थान सीमा के अत्यंत निकट) में निवास करता था। लगभग 300 वर्ष पूर्व राजा-महाराजाओं के समय में हमारे पूर्वज वहाँ से राजस्थान आए। उनके साथ भगवान हनुमान जी का एक अत्यंत प्राचीन एवं दिव्य छोटा विग्रह था, जो पवित्र शालिग्राम शिला पर अंकित है।',
+
+      'about.s2.step': 'चरण 02 • कालाडेरा एवं जयपुर स्थापना',
+      'about.s2.title': 'कालाडेरा से त्रिपोलिया बाजार, जयपुर में स्थापना',
+      'about.s2.p': 'राजस्थान आने के बाद हमारा परिवार वर्तमान जयपुर जिले के पास कालाडेरा क्षेत्र में निवास करने लगा और वहाँ इस पावन विग्रह की नियमित पूजा-अर्चना होती रही। जब जयपुर नगर की स्थापना हुई, तब राजपरिवार के आमंत्रण पर हमारा परिवार जयपुर शहर के त्रिपोलिया बाजार स्थित "हनुमान जी का रास्ता" में आकर बसा और यह विग्रह वहीं स्थापित हुआ। तब से निरंतर पूजा, ध्यान और साधना अनवरत चल रही है।',
+
+      'about.s3.step': 'चरण 03 • लगभग सन् 2005',
+      'about.s3.title': 'मानसरोवर क्षेत्र में पावन धाम की स्थापना',
+      'about.s3.p': 'हनुमान जी की कृपा और दिव्य प्रेरणा से लगभग सन् 2005 में यह स्थान मानसरोवर, जयपुर में प्राप्त हुआ — इस पावन भाव के साथ कि यहाँ से भगवान की पूजा आम जनमानस के लिए कल्याणकारी एवं लाभकारी बनी रहे। यहाँ विराजमान होने के बाद से ही भक्तजन नियमित रूप से दर्शन-पूजन करने लगे और प्रभु की कृपा से उनके कार्य सिद्ध होने लगे।',
+
+      'about.s4.step': 'चरण 04 • कसौटी पत्थर एवं वैदिक निर्माण',
+      'about.s4.title': 'गया की कसौटी शिला से भव्य बड़े विग्रह का निर्माण',
+      'about.s4.p': 'समय के साथ दिव्य भाव प्रकट हुआ कि सूक्ष्म स्वरूप के साथ एक विशाल विग्रह भी स्थापित किया जाए। यह बड़ा विग्रह कोई साधारण शिला नहीं, बल्कि पवित्र कसौटी पत्थर से बना है — वही कसौटी पत्थर जिस पर स्वर्णकार सोने की शुद्धता परखते हैं। गया क्षेत्र से महात्माओं के सहयोग व विधि-विधान से यह शिला लाई गई और मंदिर स्थान पर ही ब्राह्मणों द्वारा वैदिक पूजन कराया गया।',
+
+      'about.s5.step': 'चरण 05 • मंगल-शनि साधना व प्राण-प्रतिष्ठा',
+      'about.s5.title': 'हनुमान चालीसा की धुन व त्रिवेणी धाम द्वारा प्राण-प्रतिष्ठा',
+      'about.s5.p': 'शिल्पकार इस विग्रह का निर्माण केवल मंगलवार और शनिवार को ही करते थे; अन्य दिनों में शिला को श्रद्धापूर्वक वस्त्र से ढक दिया जाता था। निर्माण के समय निरंतर हनुमान चालीसा पाठ और "सीताराम-सीताराम" नाम की मधुर धुन चलती थी। पूर्ण होने पर त्रिवेणी धाम के पूज्य आचार्य ब्रह्मपीठाधीश्वर श्री खोजी जी महाराज (सद्गुरुदेव) द्वारा विधिवत प्राण-प्रतिष्ठा संपन्न हुई।',
+
+      'about.s6.step': 'चरण 06 • अखंड पाठ एवं आस्था का संगम',
+      'about.s6.title': 'चारों पुरुषार्थों की प्राप्ति व अखंड रामचरितमानस पाठ',
+      'about.s6.p': 'बड़े स्वरूप की स्थापना के बाद से यहाँ भक्तों का जनसैलाब उमड़ता रहा है, और विशेषकर पिछले आठ वर्षों में मंदिर की महिमा दूर-दूर तक फैली है। सभी प्रकार के कष्टों और आर्थिक परेशानियों का यहाँ निवारण होता है। धर्म, अर्थ, काम और मोक्ष चारों के लिए प्रभु को पूजा जाता है, तथा कई वर्षों से ब्राह्मणों द्वारा श्री रामचरितमानस का अखंड पाठ भी निरंतर चल रहा है।',
+
+      // Contact Page Specific
+      'contact.hero.kicker': 'मंदिर संपर्क एवं बुकिंग',
+      'contact.hero.title': 'संपर्क करें एवं दर्शन बुक करें',
+      'contact.hero.desc': 'मंदिर का पता, मानचित्र, दर्शन समय, निःशुल्क टोकन एवं ऑनलाइन वीडियो कॉल बुकिंग की संपूर्ण जानकारी — सीधे व्हाट्सएप पर संदेश भेजें।',
+
+      'booking.eyebrow': 'ऑनलाइन बुकिंग एवं संदेश',
+      'booking.title': 'अपना दर्शन एवं समाधान बुक करें',
+      'booking.subtitle': 'फॉर्म भरें — आपकी जानकारी सीधे मंदिर के व्हाट्सएप नंबर (+91 9610666669) पर आपकी चुनी हुई भाषा में खुल जाएगी',
+      'booking.type.lbl': 'सेवा का प्रकार',
+      'booking.type.opt1': 'मंदिर में दर्शन व निःशुल्क टोकन (मंगल / गुरु / शनि)',
+      'booking.type.opt2': 'ऑनलाइन वीडियो कॉल समाधान (रवि / बुध — ₹1100)',
+      'booking.type.opt3': 'अन्य जानकारी / पूजा पूछताछ',
+      'booking.name.lbl': 'नाम',
+      'booking.name.ph': 'अपना पूरा नाम लिखें',
+      'booking.mobile.lbl': 'मोबाइल नंबर',
+      'booking.mobile.ph': '10 अंकों का मोबाइल नंबर',
+      'booking.city.lbl': 'शहर',
+      'booking.city.ph': 'अपने शहर का नाम लिखें',
+      'booking.problem.lbl': 'समस्या / संदेश',
+      'booking.problem.ph': 'अपनी समस्या या प्रश्न संक्षेप में लिखें',
+      'booking.date.lbl': 'पसंदीदा तारीख',
+      'booking.submit': 'व्हाट्सएप पर बुकिंग जानकारी भेजें',
+      'booking.hint': 'सबमिट करने पर आपकी जानकारी के साथ व्हाट्सएप खुलेगा, जहाँ से आप सीधे मंदिर को संदेश भेज सकते हैं।',
+      'booking.sent': 'आपकी बुकिंग जानकारी व्हाट्सएप पर भेजने हेतु तैयार है — कृपया व्हाट्सएप में संदेश भेजें।',
+
+      'contact.eyebrow': 'संपर्क सूत्र',
+      'contact.title': 'मंदिर तक कैसे पहुँचें',
+      'contact.addr.title': 'मंदिर का पता',
+      'contact.addr.body': 'प्रजापति विहार कॉलोनी,<br>पटेल मार्ग के सामने,<br>न्यू सांगानेर रोड,<br>मानसरोवर, जयपुर,<br>राजस्थान',
+      'contact.call.text': '+91 9610666669 (कॉल करें)',
+      'contact.wa.text': 'व्हाट्सएप पर संदेश भेजें (+91 9610666669)',
+      'contact.map.btn': 'Google Maps पर देखें',
+
+      'social.eyebrow': 'सोशल मीडिया से जुड़ें',
+      'social.title': 'हमें फॉलो करें',
+      'social.fb': 'मंदिर का आधिकारिक पेज',
+
+      // FAQ
+      'faq.eyebrow': 'अक्सर पूछे जाने वाले प्रश्न',
+      'faq.title': 'आपके प्रश्नों के उत्तर',
+      'faq.q1': 'क्या मंदिर में झाड़े एवं समाधान हेतु टोकन शुल्क लगता है?',
+      'faq.a1': 'नहीं, मंदिर में प्रत्यक्ष दर्शन, झाड़े एवं समाधान हेतु टोकन पूर्णतः निःशुल्क है। भक्त नारियल लाकर आसानी से टोकन प्राप्त कर सकते हैं।',
+      'faq.q2': 'क्या ऑनलाइन वीडियो कॉल समाधान उपलब्ध है?',
+      'faq.a2': 'हाँ, जो भक्त मंदिर आने में असमर्थ हैं उनके लिए रविवार एवं बुधवार सुबह 9:00 से 11:00 बजे तक वीडियो कॉल द्वारा समाधान उपलब्ध है। इसके लिए एडवांस बुकिंग अनिवार्य है।',
+      'faq.q3': 'ऑनलाइन वीडियो कॉल बुकिंग शुल्क कितना है?',
+      'faq.a3': 'ऑनलाइन वीडियो कॉल बुकिंग हेतु शुल्क <strong>₹1100</strong> निर्धारित है, जो एडवांस में जमा करना अनिवार्य है।',
+      'faq.q4': 'सात मंगलवार या सात शनिवार के संकल्प की क्या विधि है?',
+      'faq.a4': 'भक्त लगातार सात मंगलवार या सात शनिवार मंदिर आकर तेल के 11 दीपक जलाते हैं, माला व प्रसाद अर्पित करते हैं और मंदिर में बैठकर 7 बार हनुमान चालीसा का पाठ हनुमान जी को सुनाते हैं।',
+
+      // Footer
+      'footer.kicker': 'जय श्री राम',
+      'footer.title': 'श्री चिंताहरण काले हनुमान जी मंदिर',
+      'footer.place': 'प्रजापति विहार कॉलोनी, न्यू सांगानेर रोड, मानसरोवर, जयपुर, राजस्थान',
+      'footer.copy': 'श्री चिंताहरण काले हनुमान जी मंदिर — सभी अधिकार सुरक्षित।'
+    },
+
+    en: {
+      // Meta & Chrome
+      'skip.link': 'Skip to main content',
+      'brand.kicker': 'Jai Shri Ram',
+      'brand.title': 'Chintaharan Kale Hanuman Mandir',
+      'nav.home': 'Home',
+      'nav.about': 'About Us',
+      'nav.services': 'Services',
+      'nav.contact': 'Contact Us',
+      'nav.book': 'Book Darshan',
+      'aria.theme': 'Toggle dark or light mode',
+      'aria.menu': 'Open navigation menu',
+      'aria.top': 'Back to top',
+      'aria.map': 'View temple on Google Maps',
+      'aria.call': 'Call the temple',
+      'aria.wa': 'Send a WhatsApp message',
+      'aria.close': 'Close',
+
+      // Page Titles
+      'title.home': 'Shri Chintaharan Kale Hanuman Ji Mandir | Mansarovar, Jaipur — Official Website',
+      'title.about': 'About Us & Sacred History | Shri Chintaharan Kale Hanuman Ji Mandir, Jaipur',
+      'title.contact': 'Contact Us & Online Booking | Shri Chintaharan Kale Hanuman Ji Mandir, Jaipur',
+
+      // Home Hero
+      'hero.kicker': 'Jai Shri Ram',
+      'hero.title': 'Shri Chintaharan Kale<br class="sm-br"> Hanuman Ji Mandir',
+      'hero.desc': 'Welcome to the miraculous Shri Chintaharan Kale Hanuman Ji Mandir in Mansarovar, Jaipur. Here, through sincere faith, devotion, and service, every devotee’s worries are gently relieved.',
+      'hero.cta.address': 'Temple Address',
+      'hero.cta.booking': 'Online Booking',
+      'hero.cta.about': 'Explore Sacred History',
+      'hero.badge.token': 'Free Darshan Token',
+      'hero.badge.video': 'Online Video Call Darshan',
+      'hero.badge.days': 'Tue • Thu • Sat Special Samadhan',
+      'hero.imgAlt': 'Shri Chintaharan Kale Hanuman Ji — Mansarovar, Jaipur',
+      'hero.darshanCaption': 'Shri Chintaharan Kale Hanuman Ji — Sacred Darshan',
+
+      // Home Overview
+      'home.intro.eyebrow': 'Sacred Introduction',
+      'home.intro.title': 'Over 300 Years of Devotion, Faith & Divine Grace',
+      'home.intro.p1': 'The miraculous <strong>Shri Chintaharan Kale Hanuman Ji Mandir</strong> enshrines an ancient, deeply revered idol (Vigraha) of Lord Hanuman inscribed upon a sacred <strong>Shaligram Shila</strong>. Nearly 300 years ago, our ancestors migrated from Narnaul (Haryana) to Kaladera in Rajasthan, and upon the founding of Jaipur city, the sacred idol was established at Hanuman Ji Ka Rasta, Tripolia Bazar.',
+      'home.intro.p2': 'Around the year 2005, by Lord Hanuman’s divine grace, this sacred seat was established in Mansarovar, Jaipur for the welfare of all devotees. Later, a grand larger Vigraha was sculpted from rare black <strong>Kasauti stone</strong> sourced from Gaya, and its Pran Pratishtha was performed by <strong>Acharya Brahmpithadhishwar Pujya Khoji Ji Maharaj</strong> of Triveni Dham.',
+      'home.intro.p3': 'For many years, Brahmins have continuously maintained an uninterrupted <strong>Akhand Shri Ramcharitmanas Paath</strong> here. Devotees visit with deep reverence for relief from hardships and for blessings across all four aims of life — Dharma, Artha, Kama, and Moksha.',
+      'home.intro.btn1': 'Read Full Sacred History',
+      'home.intro.btn2': 'View Services & Timings',
+      'home.hl1.kicker': '300+ Year Lineage',
+      'home.hl1.title': 'Shaligram Shila Vigraha',
+      'home.hl1.desc': 'Ancient revered idol worshipped continuously from Narnaul through Kaladera and Tripolia Bazar, Jaipur.',
+      'home.hl2.kicker': 'Sacred Stone from Gaya',
+      'home.hl2.title': 'Holy Kasauti Touchstone',
+      'home.hl2.desc': 'Grand Vigraha sculpted exclusively on Tuesdays and Saturdays amid Hanuman Chalisa and Sitaram chanting.',
+      'home.hl3.kicker': 'Triveni Dham Blessings',
+      'home.hl3.title': 'Pujya Khoji Ji Maharaj',
+      'home.hl3.desc': 'Pran Pratishtha performed by Satgurudev Acharya Brahmpithadhishwar Shri Khoji Ji Maharaj.',
+      'home.hl4.kicker': 'Continuous Sadhana',
+      'home.hl4.title': 'Akhand Ramcharitmanas',
+      'home.hl4.desc': 'Uninterrupted recitation by Brahmins for years, blessing devotees across Dharma, Artha, Kama, and Moksha.',
+
+      // Maharaj Preview / Section
+      'maharaj.eyebrow': 'Revered Spiritual Guide',
+      'maharaj.title': 'Mahamandaleshwar Manohar Das Ji',
+      'maharaj.role': 'Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur',
+      'maharaj.imgAlt': 'Pujya Mahamandaleshwar Manohar Das Ji — Mansarovar, Jaipur',
+      'maharaj.p1': 'Carrying forward a family spiritual lineage spanning more than three centuries, Mahamandaleshwar Manohar Das Ji has dedicated his life to serving Shri Chintaharan Kale Hanuman Ji Mandir. Through his sadhana, wisdom, and blessings, countless devotees have found peace, clarity, and relief from life’s struggles.',
+      'maharaj.p2': 'Every Tuesday, Thursday, and Saturday, Maharaj Ji personally listens to devotees and offers spiritual guidance and samadhan by Lord Hanuman’s grace. For devotees unable to travel to Jaipur, online video call consultations are also available on Sundays and Wednesdays.',
+      'maharaj.quote': '“Devotees who visit for seven Tuesdays or Saturdays, light eleven oil lamps (diyas), offer garlands and prasad, and sit here to recite the Hanuman Chalisa seven times receive the special grace of Hanuman Ji Maharaj. This is a living tide of faith and devotion.” — Mahamandaleshwar Manohar Das, Jaipur, Rajasthan',
+      'maharaj.moreBtn': 'Read More About the Temple & Maharaj Ji',
+
+      // 7-Tuesday/Saturday Tradition Highlight
+      'tradition.eyebrow': 'Sacred Devotional Observance',
+      'tradition.title': 'The Seven Tuesdays or Saturdays Sankalp',
+      'tradition.desc': 'Both the ancient Shaligram Vigraha and the grand Kasauti Vigraha carry a cherished spiritual tradition: devotees who observe seven consecutive Tuesdays or Saturdays with pure faith experience divine grace and resolution of financial, personal, and spiritual difficulties.',
+      'tradition.s1.num': '7 Weeks',
+      'tradition.s1.lbl': 'Consecutive Tuesdays or Saturdays',
+      'tradition.s2.num': '11 Diyas',
+      'tradition.s2.lbl': 'Light eleven oil lamps before the Lord',
+      'tradition.s3.num': 'Garland & Prasad',
+      'tradition.s3.lbl': 'Offer fresh garland and sacred prasad',
+      'tradition.s4.num': '7 Recitations',
+      'tradition.s4.lbl': 'Recite Hanuman Chalisa 7 times in temple',
+
+      // Services & Timings
+      'services.eyebrow': 'Darshan & Samadhan',
+      'services.title': 'Special Jhada & Spiritual Samadhan',
+      'services.subtitle': 'Every week on these three sacred days, Maharaj Ji guides devotees and resolves their difficulties',
+      'services.tue.title': 'Tuesday',
+      'services.tue.desc': 'Special Day of Lord Hanuman',
+      'services.thu.title': 'Thursday',
+      'services.thu.desc': 'Special Jhada & Samadhan',
+      'services.sat.title': 'Saturday',
+      'services.sat.desc': 'Shani & Hanuman Grace Day',
+      'services.morning.lbl': 'Morning Hours',
+      'services.morning.val': '7:00 AM to 10:00 AM',
+      'services.evening.lbl': 'Evening Hours',
+      'services.evening.val': '6:00 PM to 10:00 PM',
+      'services.token': 'Devotees may bring a <strong>coconut</strong> to the temple to receive a <strong class="text-accent">free token</strong> for personal guidance and samadhan from Maharaj Ji.',
+
+      // Online Video Call
+      'vc.eyebrow': 'Online Video Call Darshan',
+      'vc.title': 'If you cannot visit the temple in person...',
+      'vc.desc': 'For devotees living far away or unable to visit Jaipur in person, spiritual guidance and samadhan with Maharaj Ji are available via video call on Sundays and Wednesdays. Advance booking is mandatory.',
+      'vc.days': 'Sunday & Wednesday',
+      'vc.time': '9:00 AM to 11:00 AM',
+      'vc.feeLabel': 'Booking Fee',
+      'vc.feeSub': 'Advance booking mandatory',
+      'vc.cta': 'Book Now',
+
+      // Gallery & Video
+      'gallery.eyebrow': 'Gallery',
+      'gallery.title': 'Glimpses of the Temple',
+      'gallery.subtitle': 'Click any card to view a larger preview',
+      'gallery.note': 'More temple photographs will be added shortly',
+      'gallery.lightboxNote': 'Authentic photograph coming soon',
+      'video.eyebrow': 'Videos',
+      'video.title': 'Watch Temple Videos',
+      'video.subtitle': 'Aarti, sacred celebrations, and devotee experiences — watch on our YouTube channel',
+      'video.placeholder': 'Videos will be embedded soon — visit our YouTube channel in the meantime',
+      'video.cta': 'Visit YouTube Channel',
+
+      // Home CTA Strip
+      'homeCta.eyebrow': 'Devotee Assistance & Booking',
+      'homeCta.title': 'Reach Out for Darshan, Samadhan, or Guidance',
+      'homeCta.desc': 'Find our Mansarovar address, Google Maps directions, online darshan booking form, or message us directly on WhatsApp.',
+      'homeCta.btnContact': 'Go to Contact & Booking',
+      'homeCta.btnWa': 'Message on WhatsApp',
+
+      // About Page Specific
+      'about.hero.kicker': 'Sacred Lineage & Heritage',
+      'about.hero.title': 'History of Shri Chintaharan Kale Hanuman Ji Mandir',
+      'about.hero.desc': 'A three-century journey of unwavering devotion from Narnaul to Kaladera, Tripolia Bazar, and Mansarovar (Jaipur) — honoring the ancient Shaligram Shila and the grand Kasauti stone Vigraha.',
+      'about.timeline.eyebrow': 'Historical Journey',
+      'about.timeline.title': 'From Narnaul to Mansarovar: Our Sacred Heritage',
+      'about.timeline.subtitle': 'The authentic temple chronicle narrated by Mahamandaleshwar Manohar Das Ji',
+
+      'about.s1.step': 'Chapter 01 • ~300 Years Ago',
+      'about.s1.title': 'Narnaul Origins & Ancient Shaligram Shila Vigraha',
+      'about.s1.p': 'Traditionally, our forefathers resided in Narnaul (now in Haryana, near the Rajasthan border). Roughly 300 years ago, during the era of kings and royal kingdoms, our ancestors moved into Rajasthan carrying an ancient, deeply sacred small idol (Vigraha) of Lord Hanuman inscribed upon a holy Shaligram Shila.',
+
+      'about.s2.step': 'Chapter 02 • Kaladera & Founding of Jaipur',
+      'about.s2.title': 'Kaladera to Hanuman Ji Ka Rasta, Tripolia Bazar',
+      'about.s2.p': 'Upon arriving in Rajasthan, our family settled in the Kaladera area near present-day Jaipur and continued regular worship of the small Vigraha. When Jaipur city was established, the royal rulers invited our family to reside at Hanuman Ji Ka Rasta in Tripolia Bazar, where the sacred idol was enshrined. Ever since, daily puja, meditation, and sadhana have continued uninterrupted.',
+
+      'about.s3.step': 'Chapter 03 • Around 2005',
+      'about.s3.title': 'Divine Arrival in Mansarovar, Jaipur',
+      'about.s3.p': 'Around the year 2005, by Lord Hanuman’s divine will and grace—so that His worship would bring widespread welfare and relief to the general public—this sacred site in Mansarovar was blessed. Soon after establishment here, devotees began visiting regularly for worship, and by His grace their prayers and endeavors were fulfilled.',
+
+      'about.s4.step': 'Chapter 04 • Sacred Kasauti Stone from Gaya',
+      'about.s4.title': 'Crafting the Grand Vigraha from Touchstone',
+      'about.s4.p': 'In time, divine inspiration arose to install a grand Vigraha alongside the smaller ancient idol. Rather than ordinary stone, it was sculpted from rare Kasauti stone (touchstone)—the sacred dense black stone goldsmiths use to test gold’s purity. Guided by saints in the Gaya region, the stone was ceremonially sourced, brought to Jaipur, and consecrated by Brahmins at this very site before sculpting began.',
+
+      'about.s5.step': 'Chapter 05 • Tue/Sat Sculpting & Consecration',
+      'about.s5.title': 'Chanting Sitaram & Pran Pratishtha by Pujya Khoji Ji',
+      'about.s5.p': 'Artisans sculpted the grand idol strictly on Tuesdays and Saturdays, reverently covering it with cloth on all other days. Throughout the long sculpting process, they continuously recited the Hanuman Chalisa and chanted “Sitaram, Sitaram.” Upon completion, our revered Satgurudev, Acharya Brahmpithadhishwar Pujya Khoji Ji Maharaj of Triveni Dham, performed the sacred Pran Pratishtha.',
+
+      'about.s6.step': 'Chapter 06 • Akhand Paath & Living Faith',
+      'about.s6.title': 'Four Purusharthas & Continuous Ramcharitmanas',
+      'about.s6.p': 'Following the consecration of the grand Vigraha, waves of devotees began arriving, and over the past eight years the temple’s spiritual renown has flourished. People find relief from every hardship, including financial struggles, and worship Lord Hanuman for Dharma, Artha, Kama, and Moksha. Brahmins have also maintained an uninterrupted Akhand Shri Ramcharitmanas Paath here for years.',
+
+      // Contact Page Specific
+      'contact.hero.kicker': 'Connect & Reserve',
+      'contact.hero.title': 'Contact Us & Book Online Darshan',
+      'contact.hero.desc': 'Find our Mansarovar location, directions, darshan hours, free token details, and submit your inquiry directly to our official WhatsApp.',
+
+      'booking.eyebrow': 'Online Booking & Inquiry',
+      'booking.title': 'Book Your Darshan & Samadhan',
+      'booking.subtitle': 'Fill out the form below — your details will open in WhatsApp (+91 9610666669) in your currently selected language',
+      'booking.type.lbl': 'Service Type',
+      'booking.type.opt1': 'In-Person Darshan & Free Token (Tue / Thu / Sat)',
+      'booking.type.opt2': 'Online Video Call Samadhan (Sun / Wed — ₹1100)',
+      'booking.type.opt3': 'General Temple / Puja Inquiry',
+      'booking.name.lbl': 'Full Name',
+      'booking.name.ph': 'Enter your full name',
+      'booking.mobile.lbl': 'Mobile Number',
+      'booking.mobile.ph': '10-digit mobile number',
+      'booking.city.lbl': 'City',
+      'booking.city.ph': 'Enter your city name',
+      'booking.problem.lbl': 'Concern / Message',
+      'booking.problem.ph': 'Briefly describe your concern or inquiry',
+      'booking.date.lbl': 'Preferred Date',
+      'booking.submit': 'Send Booking via WhatsApp',
+      'booking.hint': 'Submitting will open WhatsApp with your formatted message ready to send directly to the temple inbox.',
+      'booking.sent': 'Your booking message is ready in WhatsApp — please tap Send in WhatsApp to complete.',
+
+      'contact.eyebrow': 'Contact Details',
+      'contact.title': 'How to Reach the Temple',
+      'contact.addr.title': 'Temple Address',
+      'contact.addr.body': 'Prajapati Vihar Colony,<br>Opposite Patel Marg,<br>New Sanganer Road,<br>Mansarovar, Jaipur,<br>Rajasthan',
+      'contact.call.text': '+91 9610666669 (Call Temple)',
+      'contact.wa.text': 'Message on WhatsApp (+91 9610666669)',
+      'contact.map.btn': 'Open in Google Maps',
+
+      'social.eyebrow': 'Connect on Social Media',
+      'social.title': 'Follow Our Official Channels',
+      'social.fb': 'Official Temple Page',
+
+      // FAQ
+      'faq.eyebrow': 'Frequently Asked Questions',
+      'faq.title': 'Answers to Common Questions',
+      'faq.q1': 'Is there any fee for a darshan & samadhan token at the temple?',
+      'faq.a1': 'No, the token for in-person darshan, jhada, and samadhan at the temple is completely free. Devotees simply bring a coconut to receive a free token.',
+      'faq.q2': 'Is online video call guidance available for outstation devotees?',
+      'faq.a2': 'Yes. For devotees unable to visit the temple in person, video call consultations with Maharaj Ji are available every Sunday and Wednesday from 9:00 AM to 11:00 AM with mandatory advance booking.',
+      'faq.q3': 'What is the fee for an online video call booking?',
+      'faq.a3': 'The booking fee for an online video call consultation is <strong>₹1100</strong>, payable in advance to confirm your slot.',
+      'faq.q4': 'What is the Seven Tuesdays or Saturdays devotional observance?',
+      'faq.a4': 'Devotees visit the temple for seven consecutive Tuesdays or Saturdays, light 11 oil lamps (diyas), offer a garland and prasad, and sit in the temple to recite the Hanuman Chalisa seven times before Lord Hanuman.',
+
+      // Footer
+      'footer.kicker': 'Jai Shri Ram',
+      'footer.title': 'Shri Chintaharan Kale Hanuman Ji Mandir',
+      'footer.place': 'Prajapati Vihar Colony, New Sanganer Road, Mansarovar, Jaipur, Rajasthan',
+      'footer.copy': 'Shri Chintaharan Kale Hanuman Ji Mandir — All Rights Reserved.'
+    }
+  };
+
+  var GALLERY_ITEMS = [
+    { img: 'images/hanumanji.jpg', hi: 'श्री चिंताहरण काले हनुमान जी — साक्षात् दर्शन', en: 'Shri Chintaharan Kale Hanuman Ji — Sacred Darshan' },
+    { img: 'images/mharaj.jpg', hi: 'पूज्य महामंडलेश्वर मनोहर दास जी', en: 'Pujya Mahamandaleshwar Manohar Das Ji' },
+    { img: '', hi: 'मंदिर परिसर', en: 'Temple Premises' },
+    { img: '', hi: 'मुख्य द्वार', en: 'Main Entrance' },
+    { img: '', hi: 'आरती दृश्य', en: 'Aarti Darshan' },
+    { img: '', hi: 'विशेष श्रृंगार', en: 'Special Shringar' },
+    { img: '', hi: 'उत्सव समारोह', en: 'Festival Celebration' },
+    { img: '', hi: 'सांयकालीन आरती', en: 'Evening Aarti' }
+  ];
+
+  var WA_PRESET_MESSAGES = {
+    hi: {
+      general: 'जय श्री राम 🙏\nश्री चिंताहरण काले हनुमान जी मंदिर, मानसरोवर (जयपुर) के संबंध में मुझे दर्शन एवं जानकारी प्राप्त करनी है।',
+      booking: 'जय श्री राम 🙏\nमुझे श्री चिंताहरण काले हनुमान जी मंदिर में दर्शन एवं समाधान हेतु बुकिंग के बारे में जानकारी चाहिए।'
+    },
+    en: {
+      general: 'Jai Shri Ram 🙏\nI would like to inquire about darshan and services at Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur.',
+      booking: 'Jai Shri Ram 🙏\nI would like to book darshan and samadhan at Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur.'
+    }
+  };
+
+  /* ---------- Detect initial language ---------- */
+  function getUrlLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var l = params.get('lang');
+      return (l === 'hi' || l === 'en') ? l : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  var currentLang = getUrlLang() || readStorage('temple_lang') || 'hi';
+  if (currentLang !== 'hi' && currentLang !== 'en') currentLang = 'hi';
+
+  function updateWhatsAppLinks(lang) {
+    var msgs = WA_PRESET_MESSAGES[lang] || WA_PRESET_MESSAGES.hi;
+    document.querySelectorAll('a[data-wa-type]').forEach(function (anchor) {
+      var type = anchor.getAttribute('data-wa-type') || 'general';
+      var text = msgs[type] || msgs.general;
+      anchor.setAttribute('href', 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text));
+    });
+  }
+
+  function renderGallery(lang) {
+    var galleryGrid = document.getElementById('gallery-grid');
+    if (!galleryGrid) return;
+    var suffix = lang === 'en' ? ' — View preview' : ' — फोटो देखें';
+    galleryGrid.innerHTML = '';
+
+    GALLERY_ITEMS.forEach(function (item, i) {
+      var label = item[lang] || item.hi;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'reveal gallery-item card is-visible' + (item.img ? ' gallery-item--photo' : '');
+      btn.style.transitionDelay = (i % 4) * 0.05 + 's';
+      btn.setAttribute('aria-label', label + suffix);
+      if (item.img) {
+        btn.innerHTML =
+          '<img src="' + item.img + '" alt="' + label + '" class="gallery-photo-img" loading="lazy">' +
+          '<span class="gallery-photo-label">' + label + '</span>';
+      } else {
+        btn.innerHTML =
+          '<svg class="icon-lg text-gold2"><use href="#i-image"/></svg>' +
+          '<span>' + label + '</span>';
+      }
+      btn.addEventListener('click', function () {
+        openLightbox(label, item.img);
+      });
+      galleryGrid.appendChild(btn);
+    });
+  }
+
+  function applyLanguage(lang) {
+    currentLang = (lang === 'en') ? 'en' : 'hi';
+    writeStorage('temple_lang', currentLang);
+    document.documentElement.setAttribute('lang', currentLang);
+
+    var dict = TRANSLATIONS[currentLang];
+
+    // Page title via body data-page
+    var pageKey = document.body.getAttribute('data-page');
+    if (pageKey && dict['title.' + pageKey]) {
+      document.title = dict['title.' + pageKey];
+    }
+
+    // Text content
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    // Rich HTML content (only trusted static dictionary strings)
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    // Placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+
+    // Aria labels
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    // Image alt attributes
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-alt');
+      if (dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+    });
+
+    // Language toggle buttons state
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-lang-btn') === currentLang;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    // Update WhatsApp anchor links & gallery labels in chosen language
+    updateWhatsAppLinks(currentLang);
+    renderGallery(currentLang);
+    syncInternalLinks(currentLang);
+  }
+
+  function syncInternalLinks(lang) {
+    if (window.location.protocol !== 'file:') return;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!href || href.indexOf('#') === 0 || href.indexOf('http') === 0 || href.indexOf('tel:') === 0 || href.indexOf('mailto:') === 0) return;
+      var parts = href.split('#');
+      var base = parts[0].split('?')[0];
+      if (base.slice(-5) === '.html') {
+        a.setAttribute('href', base + '?lang=' + lang + (parts[1] ? '#' + parts[1] : ''));
+      }
+    });
+  }
+
+  // Bind language buttons
+  document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLanguage(btn.getAttribute('data-lang-btn'));
+    });
+  });
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Light / Dark Theme Toggle ---------- */
+  var htmlEl = document.documentElement;
+  var iconSun = document.getElementById('icon-sun');
+  var iconMoon = document.getElementById('icon-moon');
+
+  function applyTheme(isDark) {
+    htmlEl.classList.toggle('dark', isDark);
+    writeStorage('temple_theme', isDark ? 'dark' : 'light');
+    if (iconSun && iconMoon) {
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+    }
+  }
+
+  var savedTheme = readStorage('temple_theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      applyTheme(!htmlEl.classList.contains('dark'));
+    });
+  }
+
+  /* ---------- Sticky Header Scroll State ---------- */
+  var header = document.getElementById('site-header');
+  function onScrollHeader() {
+    if (!header) return;
+    if (window.scrollY > 20) header.classList.add('header-scrolled');
+    else header.classList.remove('header-scrolled');
+  }
+  onScrollHeader();
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+
+  /* ---------- Mobile Menu ---------- */
+  var menuToggle = document.getElementById('menu-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var iconMenuOpen = document.getElementById('icon-menu-open');
+  var iconMenuClose = document.getElementById('icon-menu-close');
+
+  function closeMenu() {
+    if (!mobileMenu || !menuToggle) return;
+    mobileMenu.classList.add('hidden');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    if (iconMenuOpen) iconMenuOpen.classList.remove('hidden');
+    if (iconMenuClose) iconMenuClose.classList.add('hidden');
+  }
+
+  function toggleMenu() {
+    if (!mobileMenu || !menuToggle) return;
+    var isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuToggle.setAttribute('aria-expanded', String(isHidden));
+    if (iconMenuOpen) iconMenuOpen.classList.toggle('hidden', isHidden);
+    if (iconMenuClose) iconMenuClose.classList.toggle('hidden', !isHidden);
+  }
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', toggleMenu);
+    mobileMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeMenu);
+    });
+  }
+
+  /* ---------- Smooth Scroll for Same-Page Hash Links ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href');
+      if (id && id.length > 1) {
+        var target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          try { history.pushState(null, '', id); } catch (err) { /* ignore */ }
+        }
+      }
+      closeMenu();
+    });
+  });
+
+  /* ---------- Scroll Reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Back to Top ---------- */
+  var backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    var onScrollTop = function () {
+      backToTop.classList.toggle('hidden', window.scrollY < 450);
+    };
+    onScrollTop();
+    window.addEventListener('scroll', onScrollTop, { passive: true });
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- FAQ Accordion ---------- */
+  document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var item = trigger.closest('.faq-item');
+      var panel = item.querySelector('.faq-panel');
+      var icon = trigger.querySelector('.faq-icon');
+      var isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+      panel.style.gridTemplateRows = isOpen ? '0fr' : '1fr';
+      if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+  });
+
+  /* ---------- Gallery Lightbox ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxCard = document.getElementById('lightbox-card');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxIcon = document.getElementById('lightbox-placeholder-icon');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxClose = document.getElementById('lightbox-close');
+  var lastFocused = null;
+
+  function openLightbox(label, imgSrc) {
+    if (!lightbox || !lightboxCaption) return;
+    lastFocused = document.activeElement;
+    lightboxCaption.textContent = label;
+    if (lightboxCard && lightboxImg && lightboxIcon) {
+      if (imgSrc) {
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = label;
+        lightboxImg.classList.remove('hidden');
+        lightboxIcon.classList.add('hidden');
+        lightboxCard.classList.add('lightbox-card--photo');
+      } else {
+        lightboxImg.src = '';
+        lightboxImg.classList.add('hidden');
+        lightboxIcon.classList.remove('hidden');
+        lightboxCard.classList.remove('lightbox-card--photo');
+      }
+    }
+    lightbox.classList.remove('hidden');
+    document.body.classList.add('lightbox-open');
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.add('hidden');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocused) lastFocused.focus();
+  }
+
+  if (lightbox && lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  }
+
+  /* ---------- Booking Form -> Language-Aware WhatsApp Redirect ---------- */
+  var bookingForm = document.getElementById('booking-form');
+  var bookingNote = document.getElementById('booking-note');
+
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+      }
+
+      var name = bookingForm.name.value.trim();
+      var mobile = bookingForm.mobile.value.trim();
+      var city = bookingForm.city.value.trim();
+      var problem = bookingForm.problem.value.trim();
+      var date = bookingForm.date.value;
+      var serviceSelect = bookingForm.querySelector('#b-service');
+      var serviceLabel = serviceSelect
+        ? serviceSelect.options[serviceSelect.selectedIndex].text
+        : '';
+
+      var message;
+      if (currentLang === 'en') {
+        message =
+          'Jai Shri Ram 🙏\n' +
+          'I would like to book darshan / samadhan at Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur.\n\n' +
+          (serviceLabel ? 'Service: ' + serviceLabel + '\n' : '') +
+          'Name: ' + name + '\n' +
+          'Mobile: ' + mobile + '\n' +
+          'City: ' + city + '\n' +
+          'Preferred Date: ' + date + '\n' +
+          'Concern / Message: ' + problem;
+      } else {
+        message =
+          'जय श्री राम 🙏\n' +
+          'मुझे श्री चिंताहरण काले हनुमान जी मंदिर, मानसरोवर (जयपुर) में दर्शन एवं समाधान हेतु बुकिंग करनी है।\n\n' +
+          (serviceLabel ? 'सेवा का प्रकार: ' + serviceLabel + '\n' : '') +
+          'नाम: ' + name + '\n' +
+          'मोबाइल नंबर: ' + mobile + '\n' +
+          'शहर: ' + city + '\n' +
+          'पसंदीदा तारीख: ' + date + '\n' +
+          'समस्या / संदेश: ' + problem;
+      }
+
+      var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener,noreferrer');
+
+      if (bookingNote) {
+        bookingNote.textContent = TRANSLATIONS[currentLang]['booking.sent'];
+      }
+      bookingForm.reset();
+    });
+  }
+
+  /* ---------- Initialize language on load ---------- */
+  applyLanguage(currentLang);
+})();

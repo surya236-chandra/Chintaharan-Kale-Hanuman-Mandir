@@ -1,0 +1,12 @@
+# Unrelated workspace files & oversized raw source images
+NodeJS_50_Interview_Questions_Complete_Guide.pdf
+Study Plan Desk Card.pdf
+index (1)vijay.html
+hanumanji.png.jpeg
+mharaj.png
+
+# Vercel & OS metadata
+.vercel
+.DS_Store
+Thumbs.db
+desktop.ini
