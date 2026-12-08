@@ -13,7 +13,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
   <script>try{if(localStorage.getItem('temple_theme')==='dark'||(!localStorage.getItem('temple_theme')&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -259,7 +260,7 @@
           <div class="maharaj-avatar-wrap">
             <div class="maharaj-ring"></div>
             <div class="maharaj-avatar card">
-              <img src="images/mharaj.jpg" alt="पूज्य महामंडलेश्वर मनोहर दास जी" class="maharaj-img" data-i18n-alt="maharaj.imgAlt" loading="lazy">
+              <img src="images/mharaj.jpg" alt="पूज्य महामंडलेश्वर मनोहर दास जी" class="maharaj-img" data-i18n-alt="maharaj.imgAlt" width="540" height="720" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -343,6 +344,6 @@
   </a>
 </div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

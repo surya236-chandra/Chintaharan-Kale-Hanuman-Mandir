@@ -450,8 +450,8 @@
   };
 
   var GALLERY_ITEMS = [
-    { img: 'images/hanumanji.jpg', hi: 'श्री चिंताहरण काले हनुमान जी — साक्षात् दर्शन', en: 'Shri Chintaharan Kale Hanuman Ji — Sacred Darshan' },
-    { img: 'images/mharaj.jpg', hi: 'पूज्य महामंडलेश्वर मनोहर दास जी', en: 'Pujya Mahamandaleshwar Manohar Das Ji' },
+    { thumb: 'images/hanumanji-thumb.jpg', img: 'images/hanumanji.jpg', hi: 'श्री चिंताहरण काले हनुमान जी — साक्षात् दर्शन', en: 'Shri Chintaharan Kale Hanuman Ji — Sacred Darshan' },
+    { thumb: 'images/mharaj-thumb.jpg', img: 'images/mharaj.jpg', hi: 'पूज्य महामंडलेश्वर मनोहर दास जी', en: 'Pujya Mahamandaleshwar Manohar Das Ji' },
     { img: '', hi: 'मंदिर परिसर', en: 'Temple Premises' },
     { img: '', hi: 'मुख्य द्वार', en: 'Main Entrance' },
     { img: '', hi: 'आरती दृश्य', en: 'Aarti Darshan' },
@@ -494,6 +494,35 @@
     });
   }
 
+  function hydrateLazyImages(container) {
+    var imgs = container.querySelectorAll('img[data-src]');
+    if (!imgs.length) return;
+    if ('IntersectionObserver' in window) {
+      var imgObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            var src = el.getAttribute('data-src');
+            if (src) {
+              el.setAttribute('src', src);
+              el.removeAttribute('data-src');
+            }
+            imgObserver.unobserve(el);
+          }
+        });
+      }, { rootMargin: '250px 0px' });
+      imgs.forEach(function (img) { imgObserver.observe(img); });
+    } else {
+      imgs.forEach(function (img) {
+        var src = img.getAttribute('data-src');
+        if (src) {
+          img.setAttribute('src', src);
+          img.removeAttribute('data-src');
+        }
+      });
+    }
+  }
+
   function renderGallery(lang) {
     var galleryGrid = document.getElementById('gallery-grid');
     if (!galleryGrid) return;
@@ -508,8 +537,9 @@
       btn.style.transitionDelay = (i % 4) * 0.05 + 's';
       btn.setAttribute('aria-label', label + suffix);
       if (item.img) {
+        var thumbSrc = item.thumb || item.img;
         btn.innerHTML =
-          '<img src="' + item.img + '" alt="' + label + '" class="gallery-photo-img" loading="lazy">' +
+          '<img data-src="' + thumbSrc + '" alt="' + label + '" class="gallery-photo-img" width="420" height="560" loading="lazy" decoding="async">' +
           '<span class="gallery-photo-label">' + label + '</span>';
       } else {
         btn.innerHTML =
@@ -521,6 +551,8 @@
       });
       galleryGrid.appendChild(btn);
     });
+
+    hydrateLazyImages(galleryGrid);
   }
 
   function applyLanguage(lang) {
@@ -741,13 +773,13 @@
     lightboxCaption.textContent = label;
     if (lightboxCard && lightboxImg && lightboxIcon) {
       if (imgSrc) {
-        lightboxImg.src = imgSrc;
+        lightboxImg.setAttribute('src', imgSrc);
         lightboxImg.alt = label;
         lightboxImg.classList.remove('hidden');
         lightboxIcon.classList.add('hidden');
         lightboxCard.classList.add('lightbox-card--photo');
       } else {
-        lightboxImg.src = '';
+        lightboxImg.removeAttribute('src');
         lightboxImg.classList.add('hidden');
         lightboxIcon.classList.remove('hidden');
         lightboxCard.classList.remove('lightbox-card--photo');

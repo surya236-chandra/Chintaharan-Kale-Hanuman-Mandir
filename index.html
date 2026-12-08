@@ -15,7 +15,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/hanumanji.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
   <script>try{if(localStorage.getItem('temple_theme')==='dark'||(!localStorage.getItem('temple_theme')&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
@@ -200,7 +202,7 @@
 
         <div class="hero-media-col reveal" style="transition-delay:.12s">
           <div class="hero-darshan-frame">
-            <img src="images/hanumanji.jpg" alt="श्री चिंताहरण काले हनुमान जी — मानसरोवर, जयपुर" class="hero-darshan-img" data-i18n-alt="hero.imgAlt" fetchpriority="high">
+            <img src="images/hanumanji.jpg" alt="श्री चिंताहरण काले हनुमान जी — मानसरोवर, जयपुर" class="hero-darshan-img" data-i18n-alt="hero.imgAlt" width="760" height="1013" decoding="async" fetchpriority="high">
             <div class="hero-darshan-caption">
               <svg class="icon-sm flame" style="color:var(--accent-light)"><use href="#i-diya"/></svg>
               <span data-i18n="hero.darshanCaption">श्री चिंताहरण काले हनुमान जी — पावन दर्शन</span>
@@ -308,7 +310,7 @@
           <div class="maharaj-avatar-wrap">
             <div class="maharaj-ring"></div>
             <div class="maharaj-avatar card">
-              <img src="images/mharaj.jpg" alt="पूज्य महामंडलेश्वर मनोहर दास जी" class="maharaj-img" data-i18n-alt="maharaj.imgAlt" loading="lazy">
+              <img src="images/mharaj.jpg" alt="पूज्य महामंडलेश्वर मनोहर दास जी" class="maharaj-img" data-i18n-alt="maharaj.imgAlt" width="540" height="720" loading="lazy" decoding="async">
             </div>
           </div>
         </div>
@@ -443,7 +445,7 @@
       <svg class="icon-md"><use href="#i-close"/></svg>
     </button>
     <div id="lightbox-card" class="lightbox-card">
-      <img id="lightbox-img" class="lightbox-img hidden" src="" alt="">
+      <img id="lightbox-img" class="lightbox-img hidden" alt="" decoding="async">
       <svg id="lightbox-placeholder-icon" style="width:4rem;height:4rem;color:var(--gold-soft)"><use href="#i-image"/></svg>
       <p id="lightbox-caption" class="lightbox-caption font-display"></p>
       <p class="lightbox-sub" data-i18n="gallery.lightboxNote">वास्तविक फोटो जल्द जोड़ी जाएगी</p>
@@ -555,6 +557,6 @@
   </a>
 </div>
 
-<script src="js/main.js"></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
