@@ -700,11 +700,56 @@
     });
   }
 
+  /* ---------- Active Nav Sync on Home / Services ---------- */
+  var pageName = document.body.getAttribute('data-page');
+  var navClickLockUntil = 0;
+  var homeNavLinks = document.querySelectorAll('.nav-desktop a[data-i18n="nav.home"], .mobile-nav a[data-i18n="nav.home"]');
+  var serviceNavLinks = document.querySelectorAll('.nav-desktop a[data-i18n="nav.services"], .mobile-nav a[data-i18n="nav.services"]');
+
+  function setActiveHomeTab(isServices) {
+    if (pageName !== 'home') return;
+    homeNavLinks.forEach(function (el) { el.classList.toggle('is-active', !isServices); });
+    serviceNavLinks.forEach(function (el) { el.classList.toggle('is-active', isServices); });
+  }
+
+  if (pageName === 'home') {
+    var sevayenEl = document.getElementById('sevayen');
+
+    var syncHomeNavFromHash = function () {
+      var hash = window.location.hash;
+      var isServicesHash = hash === '#sevayen' || hash === '#video-call';
+      if (isServicesHash) {
+        navClickLockUntil = Date.now() + 950;
+        setActiveHomeTab(true);
+      } else if (hash === '#home' || hash === '') {
+        setActiveHomeTab(false);
+      }
+    };
+
+    syncHomeNavFromHash();
+    window.addEventListener('hashchange', syncHomeNavFromHash);
+
+    window.addEventListener('scroll', function () {
+      if (!sevayenEl || Date.now() < navClickLockUntil) return;
+      var rect = sevayenEl.getBoundingClientRect();
+      setActiveHomeTab(rect.top <= 170 && rect.bottom > 170);
+    }, { passive: true });
+  }
+
   /* ---------- Smooth Scroll for Same-Page Hash Links ---------- */
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var id = link.getAttribute('href');
       if (id && id.length > 1) {
+        if (pageName === 'home') {
+          if (id === '#sevayen' || id === '#video-call') {
+            navClickLockUntil = Date.now() + 1000;
+            setActiveHomeTab(true);
+          } else if (id === '#home' || id === '#parichay' || id === '#maharaj') {
+            navClickLockUntil = Date.now() + 1000;
+            setActiveHomeTab(false);
+          }
+        }
         var target = document.querySelector(id);
         if (target) {
           e.preventDefault();

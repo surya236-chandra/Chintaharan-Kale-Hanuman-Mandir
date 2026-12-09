@@ -1342,28 +1342,43 @@ div[id] {
   display: grid;
   gap: 2.5rem;
   align-items: center;
-  max-width: 60rem;
+  max-width: 64rem;
   margin-left: auto;
   margin-right: auto;
 }
 
 @media (min-width: 768px) {
   .maharaj-grid {
-    grid-template-columns: 270px 1fr;
+    grid-template-columns: 320px 1fr;
+    gap: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .maharaj-grid {
+    grid-template-columns: 360px 1fr;
+    gap: 3.25rem;
   }
 }
 
 .maharaj-avatar-wrap {
   position: relative;
-  width: 15rem;
-  height: 15rem;
+  width: min(19rem, 100%);
+  aspect-ratio: 1 / 1;
   margin: 0 auto;
 }
 
 @media (min-width: 640px) {
   .maharaj-avatar-wrap {
-    width: 17rem;
-    height: 17rem;
+    width: 20.5rem;
+    height: 20.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .maharaj-avatar-wrap {
+    width: 22.5rem;
+    height: 22.5rem;
   }
 }
 
