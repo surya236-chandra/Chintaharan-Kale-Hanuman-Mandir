@@ -1932,11 +1932,29 @@ a.seva-item-box:hover {
 }
 
 .tree-card {
-  padding: 1.75rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.9rem;
   border-top: 3px solid var(--gold);
+}
+.tree-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.tree-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.tree-card:hover .tree-img {
+  transform: scale(1.03);
 }
 .tree-card h3 {
   font-size: 1.3rem;
