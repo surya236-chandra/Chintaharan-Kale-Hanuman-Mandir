@@ -63,7 +63,7 @@
       'home.intro.title': '300 वर्षों की पावन परंपरा, आस्था और समाधान का धाम',
       'home.intro.p1': 'चमत्कारी <strong>श्री चिंताहरण काले हनुमान जी मंदिर</strong> में भगवान हनुमान जी का अत्यंत प्राचीन विग्रह विराजमान है, जो पवित्र <strong>शालिग्राम शिला</strong> पर अंकित है। लगभग 300 वर्ष पूर्व हमारे पूर्वज हरियाणा के नारनौल क्षेत्र से राजस्थान के कालाडेरा आए और जयपुर स्थापना के समय त्रिपोलिया बाजार स्थित "हनुमान जी का रास्ता" में इस दिव्य विग्रह की स्थापना हुई।',
       'home.intro.p2': 'सन् 2005 के आसपास प्रभु की असीम कृपा से मानसरोवर, जयपुर में यह पावन धाम स्थापित हुआ। बाद में गया क्षेत्र से लाए गए दुर्लभ <strong>कसौटी पत्थर</strong> से एक विशाल विग्रह का निर्माण हुआ, जिसकी प्राण-प्रतिष्ठा त्रिवेणी धाम के पूज्य आचार्य ब्रह्मपीठाधीश्वर <strong>श्री खोजी जी महाराज</strong> द्वारा संपन्न हुई।',
-      'home.intro.p3': 'यहाँ कई वर्षों से ब्राह्मणों द्वारा <strong>श्री रामचरितमानस का अखंड पाठ</strong> निरंतर चल रहा है। धर्म, अर्थ, काम और मोक्ष — चारों पुरुषार्थों की प्राप्ति एवं कष्टों के निवारण हेतु भक्त यहाँ श्रद्धापूर्वक आते हैं।',
+      'home.intro.p3': 'यहाँ कई वर्षों से सन्तों द्वारा <strong>श्री रामचरितमानस का अखंड पाठ</strong> निरंतर चल रहा है। धर्म, अर्थ, काम और मोक्ष — चारों पुरुषार्थों की प्राप्ति एवं कष्टों के निवारण हेतु भक्त यहाँ श्रद्धापूर्वक आते हैं।',
       'home.intro.btn1': 'पूरा इतिहास पढ़ें',
       'home.intro.btn2': 'सेवाएं एवं समय देखें',
       'home.hl1.kicker': '300+ वर्ष पुरानी विरासत',
@@ -77,7 +77,7 @@
       'home.hl3.desc': 'आचार्य ब्रह्मपीठाधीश्वर सद्गुरुदेव श्री खोजी जी महाराज द्वारा विधिवत प्राण-प्रतिष्ठा संपन्न।',
       'home.hl4.kicker': 'निरंतर साधना',
       'home.hl4.title': 'अखंड रामचरितमानस',
-      'home.hl4.desc': 'ब्राह्मणों द्वारा कई वर्षों से निरंतर अखंड पाठ और धर्म, अर्थ, काम व मोक्ष का आशीर्वाद।',
+      'home.hl4.desc': 'सन्तों द्वारा कई वर्षों से निरंतर अखंड पाठ और धर्म, अर्थ, काम व मोक्ष का आशीर्वाद।',
 
       // Maharaj Preview / Section
       'maharaj.eyebrow': 'पूज्य गुरुदेव एवं सेवा',
@@ -218,7 +218,7 @@
 
       'about.s4.step': 'चरण 04 • कसौटी पत्थर एवं वैदिक निर्माण',
       'about.s4.title': 'गया की कसौटी शिला से भव्य बड़े विग्रह का निर्माण',
-      'about.s4.p': 'समय के साथ दिव्य भाव प्रकट हुआ कि सूक्ष्म स्वरूप के साथ एक विशाल विग्रह भी स्थापित किया जाए। यह बड़ा विग्रह कोई साधारण शिला नहीं, बल्कि पवित्र कसौटी पत्थर से बना है — वही कसौटी पत्थर जिस पर स्वर्णकार सोने की शुद्धता परखते हैं। गया क्षेत्र से महात्माओं के सहयोग व विधि-विधान से यह शिला लाई गई और मंदिर स्थान पर ही ब्राह्मणों द्वारा वैदिक पूजन कराया गया।',
+      'about.s4.p': 'समय के साथ दिव्य भाव प्रकट हुआ कि सूक्ष्म स्वरूप के साथ एक विशाल विग्रह भी स्थापित किया जाए। यह बड़ा विग्रह कोई साधारण शिला नहीं, बल्कि पवित्र कसौटी पत्थर से बना है — वही कसौटी पत्थर जिस पर स्वर्णकार सोने की शुद्धता परखते हैं। गया क्षेत्र से महात्माओं के सहयोग व विधि-विधान से यह शिला लाई गई और मंदिर स्थान पर ही सन्तों व आचार्यों द्वारा वैदिक पूजन कराया गया।',
 
       'about.s5.step': 'चरण 05 • मंगल-शनि साधना व प्राण-प्रतिष्ठा',
       'about.s5.title': 'हनुमान चालीसा की धुन व त्रिवेणी धाम द्वारा प्राण-प्रतिष्ठा',
@@ -226,7 +226,7 @@
 
       'about.s6.step': 'चरण 06 • अखंड पाठ एवं आस्था का संगम',
       'about.s6.title': 'चारों पुरुषार्थों की प्राप्ति व अखंड रामचरितमानस पाठ',
-      'about.s6.p': 'बड़े स्वरूप की स्थापना के बाद से यहाँ भक्तों का जनसैलाब उमड़ता रहा है, और विशेषकर पिछले आठ वर्षों में मंदिर की महिमा दूर-दूर तक फैली है। सभी प्रकार के कष्टों और आर्थिक परेशानियों का यहाँ निवारण होता है। धर्म, अर्थ, काम और मोक्ष चारों के लिए प्रभु को पूजा जाता है, तथा कई वर्षों से ब्राह्मणों द्वारा श्री रामचरितमानस का अखंड पाठ भी निरंतर चल रहा है।',
+      'about.s6.p': 'बड़े स्वरूप की स्थापना के बाद से यहाँ भक्तों का जनसैलाब उमड़ता रहा है, और विशेषकर पिछले आठ वर्षों में मंदिर की महिमा दूर-दूर तक फैली है। सभी प्रकार के कष्टों और आर्थिक परेशानियों का यहाँ निवारण होता है। धर्म, अर्थ, काम और मोक्ष चारों के लिए प्रभु को पूजा जाता है, तथा कई वर्षों से सन्तों द्वारा श्री रामचरितमानस का अखंड पाठ भी निरंतर चल रहा है।',
 
       // Contact Page Specific
       'contact.hero.kicker': 'मंदिर संपर्क एवं बुकिंग',
@@ -256,7 +256,7 @@
       'contact.eyebrow': 'संपर्क सूत्र',
       'contact.title': 'मंदिर तक कैसे पहुँचें',
       'contact.addr.title': 'मंदिर का पता',
-      'contact.addr.body': 'प्रजापति विहार कॉलोनी,<br>पटेल मार्ग के सामने,<br>न्यू सांगानेर रोड,<br>मानसरोवर, जयपुर,<br>राजस्थान',
+      'contact.addr.body': 'प्रजापति विहार कॉलोनी,<br>पटेल मार्ग के सामने,<br>न्यू सांगानेर रोड,<br>मानसरोवर, जयपुर,<br>राजस्थान, भारत',
       'contact.call.text': '+91 9610666669 (कॉल करें)',
       'contact.wa.text': 'व्हाट्सएप पर संदेश भेजें (+91 9610666669)',
       'contact.map.btn': 'Google Maps पर देखें',
@@ -280,7 +280,7 @@
       // Footer
       'footer.kicker': 'जय श्री राम',
       'footer.title': 'श्री चिंताहरण काले हनुमान जी मंदिर',
-      'footer.place': 'प्रजापति विहार कॉलोनी, न्यू सांगानेर रोड, मानसरोवर, जयपुर, राजस्थान',
+      'footer.place': 'प्रजापति विहार कॉलोनी, न्यू सांगानेर रोड, मानसरोवर, जयपुर, राजस्थान, भारत',
       'footer.copy': 'श्री चिंताहरण काले हनुमान जी मंदिर — सभी अधिकार सुरक्षित।'
     },
 
@@ -325,7 +325,7 @@
       'home.intro.title': 'Over 300 Years of Devotion, Faith & Divine Grace',
       'home.intro.p1': 'The miraculous <strong>Shri Chintaharan Kale Hanuman Ji Mandir</strong> enshrines an ancient, deeply revered idol (Vigraha) of Lord Hanuman inscribed upon a sacred <strong>Shaligram Shila</strong>. Nearly 300 years ago, our ancestors migrated from Narnaul (Haryana) to Kaladera in Rajasthan, and upon the founding of Jaipur city, the sacred idol was established at Hanuman Ji Ka Rasta, Tripolia Bazar.',
       'home.intro.p2': 'Around the year 2005, by Lord Hanuman’s divine grace, this sacred seat was established in Mansarovar, Jaipur for the welfare of all devotees. Later, a grand larger Vigraha was sculpted from rare black <strong>Kasauti stone</strong> sourced from Gaya, and its Pran Pratishtha was performed by <strong>Acharya Brahmpithadhishwar Pujya Khoji Ji Maharaj</strong> of Triveni Dham.',
-      'home.intro.p3': 'For many years, Brahmins have continuously maintained an uninterrupted <strong>Akhand Shri Ramcharitmanas Paath</strong> here. Devotees visit with deep reverence for relief from hardships and for blessings across all four aims of life — Dharma, Artha, Kama, and Moksha.',
+      'home.intro.p3': 'For many years, saints (Sants) have continuously maintained an uninterrupted <strong>Akhand Shri Ramcharitmanas Paath</strong> here. Devotees visit with deep reverence for relief from hardships and for blessings across all four aims of life — Dharma, Artha, Kama, and Moksha.',
       'home.intro.btn1': 'Read Full Sacred History',
       'home.intro.btn2': 'View Services & Timings',
       'home.hl1.kicker': '300+ Year Lineage',
@@ -339,7 +339,7 @@
       'home.hl3.desc': 'Pran Pratishtha performed by Satgurudev Acharya Brahmpithadhishwar Shri Khoji Ji Maharaj.',
       'home.hl4.kicker': 'Continuous Sadhana',
       'home.hl4.title': 'Akhand Ramcharitmanas',
-      'home.hl4.desc': 'Uninterrupted recitation by Brahmins for years, blessing devotees across Dharma, Artha, Kama, and Moksha.',
+      'home.hl4.desc': 'Uninterrupted recitation by saints for years, blessing devotees across Dharma, Artha, Kama, and Moksha.',
 
       // Maharaj Preview / Section
       'maharaj.eyebrow': 'Revered Spiritual Guide',
@@ -480,7 +480,7 @@
 
       'about.s4.step': 'Chapter 04 • Sacred Kasauti Stone from Gaya',
       'about.s4.title': 'Crafting the Grand Vigraha from Touchstone',
-      'about.s4.p': 'In time, divine inspiration arose to install a grand Vigraha alongside the smaller ancient idol. Rather than ordinary stone, it was sculpted from rare Kasauti stone (touchstone)—the sacred dense black stone goldsmiths use to test gold’s purity. Guided by saints in the Gaya region, the stone was ceremonially sourced, brought to Jaipur, and consecrated by Brahmins at this very site before sculpting began.',
+      'about.s4.p': 'In time, divine inspiration arose to install a grand Vigraha alongside the smaller ancient idol. Rather than ordinary stone, it was sculpted from rare Kasauti stone (touchstone)—the sacred dense black stone goldsmiths use to test gold’s purity. Guided by saints in the Gaya region, the stone was ceremonially sourced, brought to Jaipur, and consecrated by saints and Vedic scholars at this very site before sculpting began.',
 
       'about.s5.step': 'Chapter 05 • Tue/Sat Sculpting & Consecration',
       'about.s5.title': 'Chanting Sitaram & Pran Pratishtha by Pujya Khoji Ji',
@@ -488,7 +488,7 @@
 
       'about.s6.step': 'Chapter 06 • Akhand Paath & Living Faith',
       'about.s6.title': 'Four Purusharthas & Continuous Ramcharitmanas',
-      'about.s6.p': 'Following the consecration of the grand Vigraha, waves of devotees began arriving, and over the past eight years the temple’s spiritual renown has flourished. People find relief from every hardship, including financial struggles, and worship Lord Hanuman for Dharma, Artha, Kama, and Moksha. Brahmins have also maintained an uninterrupted Akhand Shri Ramcharitmanas Paath here for years.',
+      'about.s6.p': 'Following the consecration of the grand Vigraha, waves of devotees began arriving, and over the past eight years the temple’s spiritual renown has flourished. People find relief from every hardship, including financial struggles, and worship Lord Hanuman for Dharma, Artha, Kama, and Moksha. Saints have also maintained an uninterrupted Akhand Shri Ramcharitmanas Paath here for years.',
 
       // Contact Page Specific
       'contact.hero.kicker': 'Connect & Reserve',
@@ -518,7 +518,7 @@
       'contact.eyebrow': 'Contact Details',
       'contact.title': 'How to Reach the Temple',
       'contact.addr.title': 'Temple Address',
-      'contact.addr.body': 'Prajapati Vihar Colony,<br>Opposite Patel Marg,<br>New Sanganer Road,<br>Mansarovar, Jaipur,<br>Rajasthan',
+      'contact.addr.body': 'Prajapati Vihar Colony,<br>Opposite Patel Marg,<br>New Sanganer Road,<br>Mansarovar, Jaipur,<br>Rajasthan, India',
       'contact.call.text': '+91 9610666669 (Call Temple)',
       'contact.wa.text': 'Message on WhatsApp (+91 9610666669)',
       'contact.map.btn': 'Open in Google Maps',
@@ -542,7 +542,7 @@
       // Footer
       'footer.kicker': 'Jai Shri Ram',
       'footer.title': 'Shri Chintaharan Kale Hanuman Ji Mandir',
-      'footer.place': 'Prajapati Vihar Colony, New Sanganer Road, Mansarovar, Jaipur, Rajasthan',
+      'footer.place': 'Prajapati Vihar Colony, New Sanganer Road, Mansarovar, Jaipur, Rajasthan, India',
       'footer.copy': 'Shri Chintaharan Kale Hanuman Ji Mandir — All Rights Reserved.'
     }
   };
