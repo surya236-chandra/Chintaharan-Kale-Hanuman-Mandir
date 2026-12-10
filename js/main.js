@@ -178,6 +178,10 @@
       'sevaExt.don.body': '<strong>श्री अखिल भारतीय वेद वेदांग ज्योतिष स्वाध्याय शोध संस्थान</strong> के अन्तर्गत प्राप्त दान की राशि <strong>आयकर धारा 80जी (80G)</strong> के अन्तर्गत छूट प्राप्त होती है।',
       'sevaExt.don.receipt': '<strong>अतः दान की रसीद अवश्य प्राप्त करें।</strong>',
       'sevaExt.don.banner': 'आश्रम में कार्यक्रम, अभिषेक, सन्त प्रसादी, पूजन आदि के लिए महाराज जी से सम्पर्क करें • 80जी (80G) आयकर छूट हेतु दान की रसीद अवश्य प्राप्त करें।',
+      'sevaExt.janam.waBtn': 'व्हाट्सएप पर बुक करें',
+      'sevaExt.itemWa': 'व्हाट्सएप करें',
+      'sevaExt.special.waBtn': 'विशेष सेवा हेतु व्हाट्सएप करें',
+      'sevaExt.don.waBtn': 'दान / सेवा हेतु संपर्क करें',
 
       // Four Sacred Trees
       'trees.eyebrow': 'पावन वृक्ष महिमा एवं संस्थान परिचय',
@@ -436,6 +440,10 @@
       'sevaExt.don.body': 'Donations received under <strong>Shri Akhil Bharatiya Ved Vedang Jyotish Swadhyay Shodh Sansthan</strong> qualify for income tax exemption under <strong>Section 80G</strong>.',
       'sevaExt.don.receipt': '<strong>Please be sure to collect your official donation receipt.</strong>',
       'sevaExt.don.banner': 'Contact Maharaj Ji for ashram programs, Abhishek, Sant Prasadi, and Puja • Donations qualify for 80G tax exemption (please collect your receipt).',
+      'sevaExt.janam.waBtn': 'Book via WhatsApp',
+      'sevaExt.itemWa': 'WhatsApp',
+      'sevaExt.special.waBtn': 'Inquire on WhatsApp',
+      'sevaExt.don.waBtn': 'Donate / Contact on WhatsApp',
 
       // Four Sacred Trees
       'trees.eyebrow': 'Sacred Trees & Sansthan Heritage',
@@ -553,11 +561,29 @@
   var WA_PRESET_MESSAGES = {
     hi: {
       general: 'जय श्री राम 🙏\nश्री चिंताहरण काले हनुमान जी मंदिर, मानसरोवर (जयपुर) के संबंध में मुझे दर्शन एवं जानकारी प्राप्त करनी है।',
-      booking: 'जय श्री राम 🙏\nमुझे श्री चिंताहरण काले हनुमान जी मंदिर में दर्शन एवं समाधान हेतु बुकिंग के बारे में जानकारी चाहिए।'
+      booking: 'जय श्री राम 🙏\nमुझे श्री चिंताहरण काले हनुमान जी मंदिर में दर्शन एवं समाधान हेतु बुकिंग के बारे में जानकारी चाहिए।',
+      janam: 'जय श्री राम 🙏\nमुझे मंदिर परिसर में जन्मपत्रिका (₹251/-) बनवाने एवं परामर्श (₹1100/-) हेतु जानकारी व समय चाहिए।',
+      special: 'जय श्री राम 🙏\nमुझे श्री चिंताहरण काले हनुमान जी मंदिर में विशेष सेवा (चौला / पाठ / पौशाक / सुन्दरकाण्ड / गौधन सेवा) एवं आश्रम कार्यक्रम हेतु जानकारी चाहिए।',
+      donation: 'जय श्री राम 🙏\nमुझे श्री अखिल भारतीय वेद वेदांग ज्योतिष स्वाध्याय शोध संस्थान के अन्तर्गत सन्तसेवा / गौसेवा / अन्न सेवा / मन्दिर सेवा (80G) में सहयोग करना है।',
+      'seva-1': 'जय श्री राम 🙏\nमैं श्री चिंताहरण काले हनुमान जी मंदिर में "हनुमान जी का चौला" सेवा (दक्षिणा: ₹1100 मात्र) करवाने हेतु इच्छुक हूँ। कृपया मार्गदर्शन करें।',
+      'seva-2': 'जय श्री राम 🙏\nमैं श्री चिंताहरण काले हनुमान जी मंदिर में "108 हनुमान चालीसा पाठ" सेवा (दक्षिणा: ₹501 मात्र) करवाने हेतु इच्छुक हूँ। कृपया मार्गदर्शन करें।',
+      'seva-3': 'जय श्री राम 🙏\nमैं श्री चिंताहरण काले हनुमान जी मंदिर में "24 घण्टे की रामायण पाठ" सेवा (दक्षिणा: ₹2100 मात्र) करवाने हेतु इच्छुक हूँ। कृपया मार्गदर्शन करें।',
+      'seva-4': 'जय श्री राम 🙏\nमैं श्री चिंताहरण काले हनुमान जी मंदिर में "हनुमान जी की पौशाक" सेवा (दक्षिणा: ₹3100 मात्र) अर्पित करने हेतु इच्छुक हूँ। कृपया मार्गदर्शन करें।',
+      'seva-5': 'जय श्री राम 🙏\nमैं श्री चिंताहरण काले हनुमान जी मंदिर में "तुलसीदास सुन्दरकाण्ड" पाठ सेवा (दक्षिणा: ₹1100 मात्र) करवाने हेतु इच्छुक हूँ। कृपया मार्गदर्शन करें।',
+      'seva-6': 'जय श्री राम 🙏\nमैं श्री चिंताहरण काले हनुमान जी मंदिर में "गौधन चारा सेवा" (दक्षिणा: ₹1500 प्रतिमाह प्रति गाय) में सहयोग करने हेतु इच्छुक हूँ। कृपया मार्गदर्शन करें।'
     },
     en: {
       general: 'Jai Shri Ram 🙏\nI would like to inquire about darshan and services at Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur.',
-      booking: 'Jai Shri Ram 🙏\nI would like to book darshan and samadhan at Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur.'
+      booking: 'Jai Shri Ram 🙏\nI would like to book darshan and samadhan at Shri Chintaharan Kale Hanuman Ji Mandir, Mansarovar, Jaipur.',
+      janam: 'Jai Shri Ram 🙏\nI am interested in Janampatrika preparation (₹251/-) and consultation (₹1100/-) at Shri Chintaharan Kale Hanuman Ji Mandir.',
+      special: 'Jai Shri Ram 🙏\nI would like to inquire about Special Sevas (Chola / Paath / Poshak / Sundarkand / Gaudhan Seva) and ashram programs at the temple.',
+      donation: 'Jai Shri Ram 🙏\nI would like to contribute to Sant Seva / Gau Seva / Anna Seva / Mandir Seva (80G tax-exempt) under Shri Akhil Bharatiya Ved Vedang Jyotish Swadhyay Shodh Sansthan.',
+      'seva-1': 'Jai Shri Ram 🙏\nI am interested in offering "Hanuman Ji Chola" Seva (Dakshina: ₹1100 only) at Shri Chintaharan Kale Hanuman Ji Mandir. Please guide me.',
+      'seva-2': 'Jai Shri Ram 🙏\nI am interested in booking "108 Hanuman Chalisa Paath" Seva (Dakshina: ₹501 only) at Shri Chintaharan Kale Hanuman Ji Mandir. Please guide me.',
+      'seva-3': 'Jai Shri Ram 🙏\nI am interested in booking "24-Hour Ramayana Paath" Seva (Dakshina: ₹2100 only) at Shri Chintaharan Kale Hanuman Ji Mandir. Please guide me.',
+      'seva-4': 'Jai Shri Ram 🙏\nI am interested in offering "Hanuman Ji Poshak (Attire)" Seva (Dakshina: ₹3100 only) at Shri Chintaharan Kale Hanuman Ji Mandir. Please guide me.',
+      'seva-5': 'Jai Shri Ram 🙏\nI am interested in booking "Tulsidas Sundarkand Paath" Seva (Dakshina: ₹1100 only) at Shri Chintaharan Kale Hanuman Ji Mandir. Please guide me.',
+      'seva-6': 'Jai Shri Ram 🙏\nI am interested in contributing to "Gaudhan Fodder Seva" (Dakshina: ₹1500/month per cow) at Shri Chintaharan Kale Hanuman Ji Mandir. Please guide me.'
     }
   };
 

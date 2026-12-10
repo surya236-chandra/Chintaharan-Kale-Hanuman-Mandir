@@ -1860,10 +1860,18 @@ div[id] {
 }
 
 .seva-item-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   padding: 0.85rem 1rem;
   border-radius: 0.85rem;
   background: var(--bg);
   border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+a.seva-item-box:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 .seva-item-name {
   font-weight: 600;
@@ -1876,6 +1884,25 @@ div[id] {
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--accent);
+}
+.seva-item-wa {
+  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #25D366;
+}
+.seva-panel-cta {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.seva-panel-cta .btn-primary,
+.seva-panel-cta .btn-outline {
+  width: 100%;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.9rem;
 }
 
 .sansthan-note-box {
