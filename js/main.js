@@ -136,7 +136,7 @@
       'gallery.eyebrow': 'गैलरी',
       'gallery.title': 'मंदिर की झलकियाँ',
       'gallery.subtitle': 'तस्वीर पर क्लिक कर बड़ा आकार देखें',
-      'gallery.note': 'अन्य मंदिर तस्वीरें शीघ्र यहाँ जोड़ी जाएँगी',
+      'gallery.note': 'सभी तस्वीरें क्लिक कर बड़े आकार में देखें',
       'gallery.lightboxNote': 'वास्तविक फोटो जल्द जोड़ी जाएगी',
       'video.eyebrow': 'वीडियो',
       'video.title': 'मंदिर के वीडियो देखें',
@@ -398,7 +398,7 @@
       'gallery.eyebrow': 'Gallery',
       'gallery.title': 'Glimpses of the Temple',
       'gallery.subtitle': 'Click any card to view a larger preview',
-      'gallery.note': 'More temple photographs will be added shortly',
+      'gallery.note': 'Click any photograph above to view it in full size',
       'gallery.lightboxNote': 'Authentic photograph coming soon',
       'video.eyebrow': 'Videos',
       'video.title': 'Watch Temple Videos',
@@ -549,13 +549,13 @@
 
   var GALLERY_ITEMS = [
     { thumb: 'images/hanumanji-thumb.jpg', img: 'images/hanumanji.jpg', hi: 'श्री चिंताहरण काले हनुमान जी — साक्षात् दर्शन', en: 'Shri Chintaharan Kale Hanuman Ji — Sacred Darshan' },
-    { thumb: 'images/mharaj-thumb.jpg', img: 'images/mharaj.jpg', hi: 'श्री श्री 1008 महामंडलेश्वर मनोहर दास जी महाराज', en: 'Shri Shri 1008 Mahamandaleshwar Manohar Das Ji Maharaj' },
+    { thumb: 'images/shringar-thumb.jpg', img: 'images/shringar.jpg', hi: 'पुष्प एवं हरियाली विशेष श्रृंगार', en: 'Floral & Phool Bangla Special Shringar' },
+    { thumb: 'images/mukhyadwar-thumb.jpg', img: 'images/mukhyadwar.jpg', hi: 'मंदिर मुख्य द्वार — मानसरोवर, जयपुर', en: 'Temple Main Entrance — Mansarovar, Jaipur' },
+    { thumb: 'images/puja-hall-thumb.jpg', img: 'images/puja-hall.jpg', hi: 'मंदिर परिसर एवं सायकालीन आरती दर्शन', en: 'Temple Hall & Evening Aarti Darshan' },
     { thumb: 'images/people-thumb.jpg', img: 'images/people.jpg', hi: 'आरती एवं पूजा में श्रद्धालुजन', en: 'Devotees in Aarti & Puja' },
+    { thumb: 'images/mharaj-thumb.jpg', img: 'images/mharaj.jpg', hi: 'श्री श्री 1008 महामंडलेश्वर मनोहर दास जी महाराज', en: 'Shri Shri 1008 Mahamandaleshwar Manohar Das Ji Maharaj' },
     { thumb: 'images/gruji-thumb.jpg', img: 'images/gruji.jpg', hi: 'परम पूज्य सद्गुरुदेव जी महाराज', en: 'Param Pujya Satgurudev Ji Maharaj' },
-    { img: '', hi: 'आरती दृश्य', en: 'Aarti Darshan' },
-    { img: '', hi: 'विशेष श्रृंगार', en: 'Special Shringar' },
-    { img: '', hi: 'उत्सव समारोह', en: 'Festival Celebration' },
-    { img: '', hi: 'सांयकालीन आरती', en: 'Evening Aarti' }
+    { thumb: 'images/gauseva-thumb.jpg', img: 'images/gauseva.jpg', hi: 'गौसेवा एवं पशुधर्म — महाराज जी', en: 'Gau Seva & Compassion — Maharaj Ji' }
   ];
 
   var WA_PRESET_MESSAGES = {
